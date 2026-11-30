@@ -1,0 +1,79 @@
+.footer {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: 52px 0 var(--space-xl);
+  margin-top: 76px;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: var(--space-xl);
+  font-size: 0.92rem;
+}
+
+.footer__brand {
+  font-size: var(--fs-h3);
+  color: var(--color-on-accent);
+  margin-bottom: 10px;
+}
+
+.footer__title {
+  font-size: var(--fs-h4);
+  color: var(--color-on-accent);
+  margin-bottom: 10px;
+}
+
+.footer__about p {
+  opacity: 0.8;
+  font-size: var(--fs-small);
+  margin: 0;
+}
+
+.footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__list a {
+  display: block;
+  padding: 6px 0;
+  text-decoration: none;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+
+.footer__list a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.footer__note {
+  grid-column: 1 / -1;
+  margin: var(--space-xs) 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+/* Планшет */
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Телефон */
+@media (max-width: 640px) {
+  .footer {
+    padding-top: var(--space-2xl);
+    margin-top: var(--space-3xl);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
