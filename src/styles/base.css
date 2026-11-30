@@ -72,10 +72,15 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-gold);
-  background: rgba(180, 136, 96, 0.14);
+  background: var(--color-gold-soft);
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   margin-bottom: var(--space-sm);
+}
+
+/* Вертикальные отступы для простых страниц (вместо inline-style) */
+.page {
+  padding-block: var(--space-3xl);
 }
 
 /* Доступность */

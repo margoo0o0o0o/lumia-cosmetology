@@ -6,11 +6,11 @@ dialog.search {
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-modal);
 }
 
 dialog.search::backdrop {
-  background: rgba(35, 25, 20, 0.6);
+  background: var(--color-overlay);
   backdrop-filter: blur(4px);
 }
 
@@ -67,7 +67,7 @@ dialog.search::backdrop {
 .search__item {
   display: block;
   padding: var(--space-sm);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   border-bottom: 1px solid var(--color-line);
   text-decoration: none;
   color: var(--color-text);
