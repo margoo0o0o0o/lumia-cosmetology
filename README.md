@@ -1,16 +1,30 @@
-# React + Vite
+# Lumia — сайт кабинета врача-косметолога
+Сайт кабинета косметологии Дарьи (Гродно). 
+## Запуск
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+```bash
+npm ci          # установка зависимостей по package-lock.json
+npm run dev     # dev-сервер: http://localhost:5173
+```
+## Структура
 
-Currently, two official plugins are available:
+```
+src/
+├── styles/        tokens.css (цвета, шрифты, отступы), base.css (общие стили)
+├── data/          навигация и индекс поиска
+├── components/    Layout, Header, Footer, SearchDialog, SiteLink
+└── pages/         страницы
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Все цвета, шрифты, радиусы, тени и отступы лежат в `src/styles/tokens.css`.
+В компонентах используются только переменные из этого файла.
 
-## React Compiler
+## Адаптивность
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Брейкпоинты: 1100px (шапка превращается в бургер), 1024px (планшет),
+640px (телефон), 480px (узкие телефоны).
 
-## Expanding the ESLint configuration
+## Статус страниц
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Ссылки на ещё не созданные страницы оставлены без действия.
+Когда страница появится, достаточно поставить `ready: true` в `src/data/navigation.js`.

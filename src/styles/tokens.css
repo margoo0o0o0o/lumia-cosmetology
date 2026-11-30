@@ -1,0 +1,66 @@
+:root {
+  /* ===== Цвета ===== */
+  --color-bg: #faf6f0;
+  --color-surface: #ffffff;
+  --color-sand: #f1e7da;
+  --color-deep: #e6d5c3;
+  --color-rose: #efd9cf;
+  --color-sage: #e4ebe4;
+  --color-text: #3b2e28;
+  --color-muted: #7c675a;
+  --color-accent: #46372f;
+  --color-gold: #b48860;
+  --color-line: #e4d6c7;
+
+  /* Производные цвета */
+  --color-gold-soft: rgba(180, 136, 96, 0.14);
+  --color-on-accent: #faf6f0;
+  --color-on-accent-muted: rgba(250, 246, 240, 0.8);
+  --color-on-accent-faint: rgba(250, 246, 240, 0.65);
+  --color-on-accent-line: rgba(250, 246, 240, 0.2);
+  --color-header-bg: rgba(250, 246, 240, 0.94);
+  --color-overlay: rgba(35, 25, 20, 0.55);
+
+  /* ===== Шрифты ===== */
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --fs-body: 1rem;
+  --fs-small: 0.9rem;
+  --fs-h1: clamp(3.1rem, 6.5vw, 5.4rem);
+  --fs-h2: clamp(2.2rem, 4.2vw, 3.3rem);
+  --fs-h3: 1.85rem;
+  --fs-h4: 1.3rem;
+
+  /* ===== Отступы (шкала) ===== */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 72px;
+
+  --container: 1240px;
+  --gutter: 28px;
+
+  /* ===== Радиусы и тени ===== */
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+  --shadow: 0 14px 36px rgba(59, 46, 40, 0.06);
+  --shadow-modal: 0 24px 60px rgba(35, 25, 20, 0.25);
+
+  /* ===== Слои ===== */
+  --z-header: 50;
+  --z-modal: 100;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 20px;
+    --fs-h3: 1.6rem;
+  }
+}
