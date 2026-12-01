@@ -1,0 +1,28 @@
+.section {
+  padding-top: var(--space-3xl);
+}
+
+.section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.section__head h2 {
+  margin-bottom: 0;
+}
+
+.section__head p {
+  color: var(--color-muted);
+  max-width: 48ch;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 56px;
+  }
+}
