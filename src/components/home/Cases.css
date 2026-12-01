@@ -1,0 +1,294 @@
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+/* Карточка */
+.case-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.case-card--sand {
+  background: var(--color-sand);
+}
+
+.case-card--rose {
+  background: var(--color-rose);
+}
+
+.case-card--sage {
+  background: var(--color-sage);
+}
+
+.case-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.case-card__body h3 {
+  margin-bottom: var(--space-xs);
+}
+
+.case-card__body p {
+  color: var(--color-muted);
+  font-size: 0.94rem;
+  margin-bottom: 18px;
+}
+
+.case-card__actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.case-card__link {
+  display: inline-block;
+  padding: var(--space-sm) 0;
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.case-card__link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Галерея ===== */
+.gallery {
+  position: relative;
+  height: 240px;
+  background: var(--color-deep);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.gallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.45s ease, transform 0.6s ease;
+}
+
+.gallery img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-glass);
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gallery__arrow:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.gallery__arrow--prev {
+  left: var(--space-sm);
+}
+
+.gallery__arrow--next {
+  right: var(--space-sm);
+}
+
+.gallery__counter {
+  position: absolute;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  z-index: 2;
+  background: var(--color-glass);
+  color: var(--color-text);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2xs) 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Модальное окно */
+dialog.modal {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-modal);
+}
+
+dialog.modal::backdrop {
+  background: var(--color-overlay);
+  backdrop-filter: blur(4px);
+}
+
+/* Страница под открытым окном не прокручивается */
+body:has(dialog.modal[open]) {
+  overflow: hidden;
+}
+
+.modal__head {
+  position: relative;
+  height: 200px;
+  background: var(--color-deep);
+}
+
+.modal__head img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-glass);
+  color: var(--color-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.modal__body {
+  padding: 28px var(--space-xl) var(--space-xl);
+}
+
+.modal__title {
+  font-size: 2.1rem;
+  margin-bottom: 10px;
+}
+
+.modal__body p {
+  color: var(--color-muted);
+  font-size: 0.96rem;
+}
+
+.modal__box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 18px var(--space-md) 18px 20px;
+  margin: var(--space-md) 0 22px;
+}
+
+.modal__box h4 {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.modal__box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+}
+
+.modal__box li {
+  margin-bottom: 6px;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Планшет вертикально: одна колонка */
+@media (max-width: 820px) {
+  .cases-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 360px;
+  }
+
+  .gallery__arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ===== Узкие телефоны ===== */
+@media (max-width: 480px) {
+  .case-card__body {
+    padding: var(--space-md) var(--space-md) 20px;
+  }
+
+  .case-card__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2xs);
+  }
+
+  .case-card__actions .btn {
+    width: 100%;
+  }
+
+  .case-card__link {
+    text-align: center;
+  }
+
+  .modal__head {
+    height: 150px;
+  }
+
+  .modal__body {
+    padding: 22px var(--space-lg) var(--space-lg);
+  }
+
+  .modal__title {
+    font-size: 1.7rem;
+  }
+
+  .modal__actions .btn {
+    width: 100%;
+  }
+}
