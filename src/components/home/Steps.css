@@ -1,0 +1,47 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.step__num {
+  display: inline-block;
+  font: 600 2.2rem/1 var(--font-heading);
+  color: var(--color-gold);
+  margin-bottom: 10px;
+}
+
+.step__title {
+  font-size: var(--fs-h4);
+}
+
+.step p {
+  color: var(--color-muted);
+  font-size: 0.93rem;
+  margin: 0;
+}
+
+/* Планшет: 2 × 2 */
+@media (max-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Телефон */
+@media (max-width: 640px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
