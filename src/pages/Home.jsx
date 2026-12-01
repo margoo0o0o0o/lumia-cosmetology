@@ -1,9 +1,22 @@
+import { useEffect } from 'react';
+import Hero from '../components/home/Hero.jsx';
+import Facts from '../components/home/Facts.jsx';
+import Cases from '../components/home/Cases.jsx';
+import Steps from '../components/home/Steps.jsx';
+import CtaBanner from '../components/home/CtaBanner.jsx';
+
 export default function Home() {
+  useEffect(() => {
+    document.title = 'Главная · Lumia';
+  }, []);
+
   return (
-    <div className="container page">
-      <span className="tag">Врачебный подход к коже</span>
-      <h1>Lumia</h1>
-      <p>Блоки главной страницы будут добавлены в следующем этапе.</p>
+    <div className="container">
+      <Hero />
+      <Facts />
+      <Cases />
+      <Steps />
+      <CtaBanner />
     </div>
   );
 }
