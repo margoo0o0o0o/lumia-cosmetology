@@ -63,7 +63,7 @@
   text-decoration: none;
 }
 
-.case-card__link:hover {
+.case-card__link:not(.is-disabled):hover {
   text-decoration: underline;
 }
 
