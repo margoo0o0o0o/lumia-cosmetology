@@ -8,9 +8,11 @@ import './Header.css';
 export default function Header() {
   const { pathname } = useLocation();
   const burgerRef = useRef(null);
+  const navRef = useRef(null);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // храним путь, на котором открыли меню, меню открыто, пока мы остаёмся на этой странице;
+  // Храним путь, на котором открыли меню.
+  // Меню открыто, пока мы остаёмся на этой странице;
   // при переходе путь меняется, и меню закрывается без useEffect.
   const [menuPath, setMenuPath] = useState(null);
   const menuOpen = menuPath === pathname;
@@ -18,7 +20,7 @@ export default function Header() {
   const closeMenu = () => setMenuPath(null);
   const toggleMenu = () => setMenuPath(menuOpen ? null : pathname);
 
-  // Esc закрывает меню и возвращает фокус на кнопку, setState здесь вызывается в обработчике события
+  // Esc закрывает меню и возвращает фокус на кнопку-бургер
   useEffect(() => {
     if (!menuOpen) return undefined;
 
@@ -33,6 +35,14 @@ export default function Header() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  // При открытии меню переносим фокус на первую активную ссылку,
+  // чтобы с клавиатуры не приходилось возвращаться назад
+  useEffect(() => {
+    if (menuOpen) {
+      navRef.current?.querySelector('a[href]')?.focus();
+    }
+  }, [menuOpen]);
+
   return (
     <header className="header">
       <div className="container header__inner">
@@ -42,6 +52,7 @@ export default function Header() {
         </Link>
 
         <nav
+          ref={navRef}
           id="main-nav"
           className={`nav${menuOpen ? ' is-open' : ''}`}
           aria-label="Основная навигация"

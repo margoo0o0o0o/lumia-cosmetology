@@ -20,7 +20,10 @@
   --color-on-accent-line: rgba(250, 246, 240, 0.2);
   --color-header-bg: rgba(250, 246, 240, 0.94);
   --color-overlay: rgba(35, 25, 20, 0.55);
-
+  --color-surface-soft: rgba(255, 255, 255, 0.45);
+  --color-glass: rgba(250, 246, 240, 0.92);
+  --color-line-soft: rgba(59, 46, 40, 0.08);
+  
   /* ===== Шрифты ===== */
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Manrope", system-ui, -apple-system, sans-serif;
