@@ -1,5 +1,5 @@
 :root {
-  /* ===== Цвета ===== */
+  /* Цвета */
   --color-bg: #faf6f0;
   --color-surface: #ffffff;
   --color-sand: #f1e7da;
@@ -24,7 +24,7 @@
   --color-glass: rgba(250, 246, 240, 0.92);
   --color-line-soft: rgba(59, 46, 40, 0.08);
   
-  /* ===== Шрифты ===== */
+  /* Шрифты  */
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Manrope", system-ui, -apple-system, sans-serif;
 
@@ -35,7 +35,7 @@
   --fs-h3: 1.85rem;
   --fs-h4: 1.3rem;
 
-  /* ===== Отступы (шкала) ===== */
+  /* Отступы (шкала) */
   --space-2xs: 4px;
   --space-xs: 8px;
   --space-sm: 12px;
@@ -46,9 +46,10 @@
   --space-3xl: 72px;
 
   --container: 1240px;
+  --header-height: 84px;
   --gutter: 28px;
 
-  /* ===== Радиусы и тени ===== */
+  /*  Радиусы и тени  */
   --radius-lg: 28px;
   --radius-md: 20px;
   --radius-sm: 14px;
@@ -56,7 +57,7 @@
   --shadow: 0 14px 36px rgba(59, 46, 40, 0.06);
   --shadow-modal: 0 24px 60px rgba(35, 25, 20, 0.25);
 
-  /* ===== Слои ===== */
+  /*  Слои  */
   --z-header: 50;
   --z-modal: 100;
 }
