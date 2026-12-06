@@ -1,0 +1,62 @@
+.guide-toc {
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.guide-toc__title {
+  margin: 0 0 var(--space-md);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.guide-toc__list {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-toc__link {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-xs);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.guide-toc__link:hover {
+  background: var(--color-sand);
+}
+
+.guide-toc__num {
+  font: italic 500 1.15rem/1.2 var(--font-heading);
+  color: var(--color-gold);
+}
+
+.guide-toc__cta {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-line);
+}
+
+.guide-toc__cta p {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.86rem;
+  color: var(--color-muted);
+}
+
+.guide-toc__cta .btn {
+  width: 100%;
+}
