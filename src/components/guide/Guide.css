@@ -1,0 +1,30 @@
+.guide {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  margin-top: var(--space-lg);
+}
+
+/* Оглавление остаётся на экране при прокрутке (десктоп) */
+.guide .guide-toc {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-lg));
+}
+
+.guide__feed {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+/* Планшет и телефон: одна колонка, оглавление не липнет */
+@media (max-width: 1024px) {
+  .guide {
+    grid-template-columns: 1fr;
+  }
+
+  .guide .guide-toc {
+    position: static;
+  }
+}

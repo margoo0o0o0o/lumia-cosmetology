@@ -4,7 +4,7 @@ export const NAV_ITEMS = [
   { label: 'Услуги', to: '/services', ready: false },
   { label: 'До и после', to: '/portfolio', ready: false },
   { label: 'Отзывы', to: '/reviews', ready: false },
-  { label: 'Полезное', to: '/blog', ready: false },
+  { label: 'Полезное', to: '/blog', ready: true },
   { label: 'Обо мне', to: '/about', ready: false },
   { label: 'Контакты', to: '/contacts', ready: false },
   { label: 'Личный кабинет', to: '/cabinet', ready: false },
@@ -31,7 +31,7 @@ export const FOOTER_COLUMNS = [
     title: 'Пациентам',
     links: [
       { label: 'Отзывы', to: '/reviews', ready: false },
-      { label: 'Полезное', to: '/blog', ready: false },
+      { label: 'Полезное', to: '/blog', ready: true },
       { label: 'Контакты', to: '/contacts', ready: false },
     ],
   },
