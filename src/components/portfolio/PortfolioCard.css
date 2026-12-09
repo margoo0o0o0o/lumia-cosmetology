@@ -1,0 +1,134 @@
+.portfolio-card {
+  padding: 30px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.portfolio-card__head {
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.portfolio-card__head h2 {
+  margin-bottom: var(--space-xs);
+  font-size: 2rem;
+}
+
+.portfolio-card__head p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-muted);
+}
+
+/* ===== Пара фото ===== */
+.ba-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.ba-photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  background: var(--color-sand);
+  overflow: hidden;
+}
+
+.ba-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ba-photo__label {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  padding: 6px var(--space-md);
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+.ba-photo__label--after {
+  left: auto;
+  right: var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* ===== Текст под фото ===== */
+.portfolio-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.portfolio-card__info {
+  flex: 1;
+  min-width: min(100%, 250px);
+}
+
+.portfolio-card__info h3 {
+  margin-bottom: 6px;
+  font: 700 1rem/1.4 var(--font-body);
+  letter-spacing: 0;
+}
+
+.portfolio-card__info p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 640px) {
+  .portfolio-card {
+    padding: var(--space-lg);
+  }
+
+  .portfolio-card__head h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Фото друг под другом, ширина не больше экрана */
+  .ba-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .ba-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .ba-photo__label--after {
+    top: var(--space-md);
+    right: auto;
+    bottom: auto;
+    left: var(--space-md);
+  }
+
+  .portfolio-card__foot .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-card {
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+  }
+}
