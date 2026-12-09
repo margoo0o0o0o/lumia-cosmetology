@@ -1,6 +1,6 @@
-/* ===== Карточка статьи ===== */
+/*  Карточка статьи */
 .article {
-  /* Чтобы шапка не перекрывала заголовок при переходе по оглавлению */
+  /* чтобы шапка не перекрывала заголовок при переходе по оглавлению */
   scroll-margin-top: calc(var(--header-height) + var(--space-lg));
   padding: var(--space-xl) var(--space-xl) var(--space-xl);
   background: var(--color-surface);
@@ -45,7 +45,7 @@
   text-decoration: underline;
 }
 
-/* ===== Три информационные карточки ===== */
+/* Три информационные карточки */
 .article-trio {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -75,7 +75,7 @@
   color: var(--color-muted);
 }
 
-/* ===== Таблица ===== */
+/* Таблица */
 .article-table {
   margin: var(--space-lg) 0;
   background: var(--color-surface);
@@ -112,9 +112,14 @@
 .article-table tbody th {
   width: 34%;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-/* ===== Маркированный список ===== */
+.article-table td {
+  overflow-wrap: anywhere;
+}
+
+/* Маркированный список */
 .article-list {
   margin: 0 0 var(--space-md);
   padding-left: var(--space-lg);
@@ -125,7 +130,7 @@
   color: var(--color-gold);
 }
 
-/* ===== Привычки ===== */
+/* Привычки */
 .article-habits {
   display: grid;
   gap: var(--space-sm);
@@ -166,7 +171,7 @@
   line-height: 1.6;
 }
 
-/* ===== Блок с цитатой ===== */
+/* Блок с цитатой */
 .article-note {
   margin: var(--space-lg) 0 0;
   padding: var(--space-md) var(--space-lg);
@@ -185,7 +190,7 @@
   background: var(--color-rose);
 }
 
-/* ===== Выбор состояния кожи ===== */
+/* Выбор состояния кожи */
 .picker {
   margin: var(--space-lg) 0;
   padding: var(--space-lg);
@@ -216,12 +221,23 @@
   font: 600 0.82rem/1.3 var(--font-body);
   text-align: left;
   cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.picker__btn.is-active {
+.picker__btn:hover {
+  background: var(--color-bg);
+}
+
+/* выбранная кнопка отличается не только цветом, но и галочкой */
+.picker__btn[aria-pressed="true"] {
   background: var(--color-accent);
   color: var(--color-on-accent);
   border-color: var(--color-accent);
+}
+
+.picker__btn[aria-pressed="true"]::before {
+  content: "✓";
+  margin-right: var(--space-xs);
 }
 
 .picker__output {
@@ -238,7 +254,7 @@
   margin-bottom: var(--space-2xs);
 }
 
-/* ===== Проверка симптомов ===== */
+/* Проверка симптомов */
 .quiz {
   margin: var(--space-lg) 0;
   padding: var(--space-lg);
@@ -277,6 +293,10 @@
   cursor: pointer;
 }
 
+.quiz__option.is-checked {
+  border-color: var(--color-gold);
+}
+
 .quiz__option input {
   flex-shrink: 0;
   width: 18px;
@@ -285,7 +305,25 @@
   accent-color: var(--color-accent);
 }
 
-/* ===== Адаптив ===== */
+/* Элемент всегда в разметке пока признаков нет - он просто схлопнут */
+.quiz__result {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.quiz__result.is-visible {
+  height: auto;
+  margin-top: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+
 @media (max-width: 820px) {
   .article {
     padding: var(--space-lg);
@@ -297,8 +335,62 @@
   }
 }
 
+/* телефон: строки таблицы становятся карточками, горизонтальной прокрутки нет */
+@media (max-width: 640px) {
+  .article-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .article-table table,
+  .article-table tbody,
+  .article-table tr,
+  .article-table th,
+  .article-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .article-table tr {
+    padding: var(--space-sm) var(--space-md);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .article-table tr:first-child {
+    border-top: 0;
+  }
+
+  .article-table th,
+  .article-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .article-table tbody th {
+    width: 100%;
+    margin-bottom: var(--space-2xs);
+  }
+
+  .picker__btn {
+    flex: 1 1 100%;
+  }
+}
+
 @media (max-width: 480px) {
+  .article {
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+  }
+
   .article__head {
     flex-wrap: wrap;
+  }
+
+  .picker,
+  .quiz {
+    padding: var(--space-md);
   }
 }

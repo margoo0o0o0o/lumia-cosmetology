@@ -8,11 +8,25 @@
 
 .guide-toc__title {
   margin: 0 0 var(--space-md);
-  font-size: 0.74rem;
-  font-weight: 600;
+  font: 600 0.74rem/1.4 var(--font-body);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-muted);
+}
+
+/* На десктопе это просто заголовок, а не кнопка */
+.guide-toc__toggle {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: default;
 }
 
 .guide-toc__list {
@@ -59,4 +73,49 @@
 
 .guide-toc__cta .btn {
   width: 100%;
+}
+
+/* планшет и телефон: оглавление сворачивается */
+@media (max-width: 1024px) {
+  .guide-toc {
+    padding: var(--space-xs) var(--space-md);
+  }
+
+  .guide-toc__title {
+    margin: 0;
+  }
+
+  .guide-toc__toggle {
+    position: relative;
+    min-height: 44px;
+    padding-right: var(--space-xl);
+    cursor: pointer;
+  }
+
+  /* стрелка: поворачивается, когда список раскрыт */
+  .guide-toc__toggle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: var(--space-xs);
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  .guide-toc__toggle[aria-expanded="true"]::after {
+    transform: translateY(-30%) rotate(-135deg);
+  }
+
+  .guide-toc__body {
+    display: none;
+    padding-bottom: var(--space-md);
+  }
+
+  .guide-toc.is-open .guide-toc__body {
+    display: block;
+  }
 }

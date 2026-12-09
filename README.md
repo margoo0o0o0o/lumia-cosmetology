@@ -16,4 +16,4 @@
 3. `npm run dev`
 
 ## Макет
-[Ссылка на Figma](https://www.figma.com/design/ksunoddxLQ8BGUC6DmHe5x/Untitled?t=yuSX9YjkKto4e9CW-0) (вставь свою ссылку)
+[Ссылка на Figma](https://www.figma.com/design/ksunoddxLQ8BGUC6DmHe5x/Untitled?t=yuSX9YjkKto4e9CW-0) 
