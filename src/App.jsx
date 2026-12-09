@@ -2,15 +2,18 @@ import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Guide from './pages/Guide.jsx';
+import AdminLogin from './pages/AdminLogin.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
   return (
     <Routes>
+      {/* вход для персонала — отдельная страница без шапки и футера сайта */}
+      <Route path="admin" element={<AdminLogin />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="blog" element={<Guide />} />
-        {/* Остальные страницы появятся в следующих задачах */}
+        {/* остальные страницы появятся в следующих задачах */}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
