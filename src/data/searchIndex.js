@@ -2,7 +2,7 @@ export const SEARCH_INDEX = [
   { title: 'Главная', to: '/', ready: true, desc: 'Врачебный подход к коже, Lumia в Гродно' },
   { title: 'Услуги и цены', to: '/services', ready: false, desc: 'Карбокситерапия, чистка, массаж, пилинги' },
   { title: 'До и после', to: '/portfolio', ready: false, desc: 'Результаты процедур с фото' },
-  { title: 'Отзывы', to: '/reviews', ready: false, desc: 'Мнения клиентов о процедурах' },
+  { title: 'Отзывы', to: '/reviews', ready: true, desc: 'Мнения клиентов о процедурах' },
   { title: 'Полезное', to: '/blog', ready: true, desc: 'Статьи об уходе, SPF, витамине С' },
   { title: 'Обо мне', to: '/about', ready: false, desc: 'Врач-косметолог Дарья, первая категория' },
   { title: 'Контакты', to: '/contacts', ready: false, desc: 'Записаться на приём, адрес и Instagram' },
