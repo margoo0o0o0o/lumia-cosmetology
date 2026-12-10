@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ReviewFilters from '../components/reviews/ReviewFilters.jsx';
 import ReviewCard from '../components/reviews/ReviewCard.jsx';
+import ReviewForm from '../components/reviews/ReviewForm.jsx'; // Добавлен импорт формы
 import CtaBanner from '../components/home/CtaBanner.jsx';
 import { REVIEWS, REVIEWS_INTRO, REVIEWS_CTA, REVIEW_FILTERS, SERVICES } from '../data/reviews.js';
 import '../components/reviews/Reviews.css';
@@ -51,6 +52,9 @@ export default function Reviews() {
           </li>
         ))}
       </ul>
+
+      {/* Форма для отзывов (пока неактивна) */}
+      <ReviewForm />
 
       <CtaBanner title={REVIEWS_CTA.title} text={REVIEWS_CTA.text} button={REVIEWS_CTA.button} />
     </div>
