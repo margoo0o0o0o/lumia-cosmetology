@@ -1,0 +1,102 @@
+.review-form-wrapper {
+  background: var(--color-surface);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-line);
+  max-width: 800px;
+  margin: var(--space-3xl) auto; 
+}
+
+.review-form-wrapper h2 {
+  font-size: var(--fs-h3);
+  margin-bottom: var(--space-xs);
+}
+
+.review-form-subtitle {
+  color: var(--color-muted);
+  margin-bottom: var(--space-lg);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.review-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.review-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.review-form__group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.review-form__group input,
+.review-form__group select,
+.review-form__group textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.2s;
+}
+
+/* Поля теперь активны и при фокусе подсвечиваются */
+.review-form__group input:focus,
+.review-form__group select:focus,
+.review-form__group textarea:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background: #fff;
+}
+
+/* Звездочки */
+.review-stars-input {
+  display: flex;
+  gap: 4px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--color-line);
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.star-btn.is-active {
+  color: var(--color-gold);
+}
+
+/* Неактивная кнопка */
+.btn-disabled {
+  background: var(--color-muted) !important;
+  color: var(--color-bg) !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .review-form__row {
+    grid-template-columns: 1fr;
+  }
+}
