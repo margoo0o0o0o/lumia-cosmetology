@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx';
 import Guide from './pages/Guide.jsx';
 import Reviews from './pages/Reviews.jsx';
 import Portfolio from './pages/Portfolio.jsx';
+import About from './pages/About.jsx';
 import AdminLogin from './pages/AdminLogin.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -14,6 +15,7 @@ export default function App() {
       <Route path="admin" element={<AdminLogin />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
         <Route path="blog" element={<Guide />} />
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="reviews" element={<Reviews />} />
