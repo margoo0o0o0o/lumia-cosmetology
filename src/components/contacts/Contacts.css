@@ -1,0 +1,105 @@
+.ct-top {
+  max-width: 760px;
+  padding: 56px 0 36px;
+}
+
+.ct-top h1 {
+  margin: 14px 0 16px;
+  font-size: clamp(2.8rem, 6.5vw, 4.8rem);
+  letter-spacing: -0.02em;
+}
+
+.ct-top h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-gold);
+}
+
+.ct-top__lead {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.ct-side {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ct-sec {
+  padding-top: 84px;
+}
+
+.ct-head {
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+.ct-head h2 {
+  margin-bottom: 10px;
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+}
+
+.ct-head p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.ct-toast {
+  position: fixed;
+  bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 60;
+  max-width: calc(100% - 2 * var(--space-md));
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ct-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 1024px) {
+  .ct-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .ct-top {
+    padding: 40px 0 28px;
+  }
+
+  .ct-sec {
+    padding-top: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ct-top {
+    padding: 28px 0 20px;
+  }
+
+  .ct-sec {
+    padding-top: 48px;
+  }
+}
