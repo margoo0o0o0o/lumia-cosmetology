@@ -29,7 +29,7 @@ export default function Contacts() {
       </section>
 
       <div className="ct-grid">
-        <BookingForm onToast={toast.show} />
+        <BookingForm />
 
         <aside className="ct-side" aria-label="Контакты и часы приёма">
           <ContactCards onToast={toast.show} />
