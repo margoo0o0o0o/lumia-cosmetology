@@ -1,0 +1,342 @@
+/* 2. Мой путь: сторис как в Instagram + главы */
+.ab-story {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.ab-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ab-phone {
+  --dur: 7s;
+  position: relative;
+  width: 340px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-accent);
+  border-radius: 36px;
+  box-shadow:
+    var(--shadow-modal),
+    0 0 0 7px var(--color-surface),
+    0 0 0 8px var(--color-line);
+}
+
+.ab-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.ab-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px 26px 34px;
+  color: var(--color-surface);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+  transition: opacity 0.55s ease, transform 0.9s ease, visibility 0.55s;
+  pointer-events: none;
+}
+
+.ab-slide.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.ab-slide--photo {
+  background: var(--ab-img) center top / cover no-repeat;
+  background-color: var(--color-accent);
+}
+
+.ab-slide--photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-text) 92%, transparent) 0%,
+      var(--color-overlay) 38%,
+      transparent 62%
+    ),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-text) 45%, transparent), transparent 22%);
+}
+
+.ab-slide--plain-a {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-accent) 85%, var(--color-surface)), var(--color-accent));
+}
+
+/* Золото затемнено, чтобы белый текст на нём читался */
+.ab-slide--plain-b {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-gold) 78%, var(--color-text)),
+    color-mix(in srgb, var(--color-gold) 62%, var(--color-text))
+  );
+}
+
+.ab-slide--plain-a::before,
+.ab-slide--plain-b::before {
+  content: "“";
+  position: absolute;
+  top: 70px;
+  left: 22px;
+  font: 600 11rem/1 var(--font-heading);
+  color: color-mix(in srgb, var(--color-surface) 14%, transparent);
+}
+
+.ab-slide > * {
+  position: relative;
+}
+
+.ab-year {
+  margin-bottom: 10px;
+  font: 600 3.6rem/1 var(--font-heading);
+}
+
+.ab-slide p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--color-surface);
+}
+
+/* Полоски прогресса */
+.ab-bars {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  left: 14px;
+  z-index: 4;
+  display: flex;
+  gap: 5px;
+}
+
+.ab-bars i {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-surface) 32%, transparent);
+  border-radius: 3px;
+}
+
+.ab-bars i::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--color-surface);
+}
+
+.ab-bars i.is-done::after {
+  width: 100%;
+}
+
+.ab-bars i.is-cur::after {
+  animation: ab-fill var(--dur) linear forwards;
+}
+
+.ab-phone.is-paused .ab-bars i.is-cur::after {
+  animation-play-state: paused;
+}
+
+@keyframes ab-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.ab-who {
+  position: absolute;
+  top: 30px;
+  right: 18px;
+  left: 18px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-surface);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-shadow: 0 1px 6px color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+
+.ab-who img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border: 2px solid color-mix(in srgb, var(--color-surface) 85%, transparent);
+  border-radius: 50%;
+  background: var(--color-deep);
+}
+
+.ab-who span {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* Зоны нажатия: слева назад, справа дальше */
+.ab-tap {
+  position: absolute;
+  top: 70px;
+  bottom: 0;
+  z-index: 3;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ab-tap--l {
+  left: 0;
+  width: 36%;
+}
+
+.ab-tap--r {
+  right: 0;
+  width: 64%;
+}
+
+/* Кнопки под «телефоном» */
+.ab-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 340px;
+  margin-top: 22px;
+}
+
+.ab-ctrl button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-gold);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ab-ctrl button:hover {
+  background: var(--color-accent);
+  color: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
+.ab-ctrl .hint {
+  margin-left: 8px;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+/* Список глав */
+.ab-chapters {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-ch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  padding: 16px 22px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.ab-ch:hover {
+  border-color: var(--color-gold);
+  transform: translateX(4px);
+}
+
+.ab-ch .y {
+  font: 600 1.7rem/1 var(--font-heading);
+  color: var(--color-gold);
+}
+
+.ab-ch b {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ab-ch small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.ab-ch.is-on {
+  background: var(--color-sand);
+  border-color: var(--color-sand);
+}
+
+.ab-ch.is-on::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 0;
+  width: 4px;
+  background: var(--color-gold);
+  border-radius: 0 4px 4px 0;
+}
+
+.ab-ig {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-gold);
+}
+
+.ab-ig:hover {
+  text-decoration: underline;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 1024px) {
+  .ab-story {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-phone,
+  .ab-ctrl {
+    width: min(340px, 100%);
+  }
+
+  .ab-ch {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

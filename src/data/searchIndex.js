@@ -4,7 +4,7 @@ export const SEARCH_INDEX = [
   { title: 'До и после', to: '/portfolio', ready: true, desc: 'Результаты процедур с фото' },
   { title: 'Отзывы', to: '/reviews', ready: true, desc: 'Мнения клиентов о процедурах' },
   { title: 'Полезное', to: '/blog', ready: true, desc: 'Статьи об уходе, SPF, витамине С' },
-  { title: 'Обо мне', to: '/about', ready: false, desc: 'Врач-косметолог Дарья, первая категория' },
+  { title: 'Обо мне', to: '/about', ready: true, desc: 'Врач-косметолог Дарья, первая категория' },
   { title: 'Контакты', to: '/contacts', ready: false, desc: 'Записаться на приём, адрес и Instagram' },
   { title: 'Акне и постакне', to: '/services', ready: false, desc: 'Лечение высыпаний и следов' },
   { title: 'Розацея', to: '/services', ready: false, desc: 'Уход за чувствительной кожей' },
