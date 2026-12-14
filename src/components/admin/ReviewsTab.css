@@ -1,0 +1,113 @@
+.adm-reviews {
+  table-layout: fixed;
+}
+
+/* Ширина колонок на десктопе */
+.adm-reviews th:nth-child(1) { width: 14%; }
+.adm-reviews th:nth-child(2) { width: 16%; }
+.adm-reviews th:nth-child(3) { width: 17%; }
+.adm-reviews th:nth-child(4) { width: 29%; }
+.adm-reviews th:nth-child(5) { width: 11%; }
+.adm-reviews th:nth-child(6) { width: 13%; }
+
+.adm-reviews__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.adm-reviews__sub [aria-hidden="true"] {
+  color: var(--color-gold);
+  letter-spacing: 1px;
+}
+
+.adm-reviews__text {
+  min-height: 110px;
+  font-size: 0.88rem;
+}
+
+.adm-reviews__actions {
+  flex-wrap: wrap;
+}
+
+.adm-reviews .btn {
+  white-space: normal;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* ===== Планшет и телефон: строка таблицы — карточка с подписями ===== */
+@media (max-width: 1024px) {
+  .adm-reviews {
+    table-layout: auto;
+  }
+
+  .adm-reviews thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .adm-reviews,
+  .adm-reviews tbody,
+  .adm-reviews tr,
+  .adm-reviews td {
+    display: block;
+    width: 100%;
+  }
+
+  .adm-reviews tr {
+    padding: 18px 20px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .adm-reviews tr:first-child {
+    border-top: 0;
+  }
+
+  .adm-reviews td {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 8px 0;
+    border: 0;
+  }
+
+  .adm-reviews td::before {
+    content: attr(data-label);
+    padding-top: 12px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .adm-reviews td:first-child::before,
+  .adm-reviews td[data-label="Статус"]::before {
+    padding-top: 0;
+  }
+
+  .adm-reviews td[data-label="Действия"]::before {
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .adm-reviews td {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .adm-reviews td::before {
+    padding-top: 0;
+  }
+
+  .adm-reviews__actions .btn {
+    flex: 1 1 auto;
+  }
+}
