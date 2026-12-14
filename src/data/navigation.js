@@ -6,11 +6,11 @@ export const NAV_ITEMS = [
   { label: 'Отзывы', to: '/reviews', ready: true },
   { label: 'Полезное', to: '/blog', ready: true },
   { label: 'Обо мне', to: '/about', ready: true },
-  { label: 'Контакты', to: '/contacts', ready: false },
+  { label: 'Контакты', to: '/contacts', ready: true },
   { label: 'Личный кабинет', to: '/cabinet', ready: false },
 ];
 
-export const CTA = { label: 'Записаться', to: '/contacts', ready: false };
+export const CTA = { label: 'Записаться', to: '/contacts', ready: true };
 
 export const INSTAGRAM = {
   label: 'Instagram @darya.r_cosmetolog',
@@ -32,13 +32,13 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'Отзывы', to: '/reviews', ready: true },
       { label: 'Полезное', to: '/blog', ready: true },
-      { label: 'Контакты', to: '/contacts', ready: false },
+      { label: 'Контакты', to: '/contacts', ready: true },
     ],
   },
   {
     title: 'Связь',
     links: [
-      { label: 'Запись на приём', to: '/contacts', ready: false },
+      { label: 'Запись на приём', to: '/contacts', ready: true },
       { label: INSTAGRAM.label, href: INSTAGRAM.href, external: true },
     ],
   },

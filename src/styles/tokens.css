@@ -23,8 +23,10 @@
   --color-surface-soft: rgba(255, 255, 255, 0.45);
   --color-glass: rgba(250, 246, 240, 0.92);
   --color-line-soft: rgba(59, 46, 40, 0.08);
+  --color-error: #b4574a;
+  --color-success: #3f6b4d;
   
-  /* Шрифты  */
+  /* Шрифты */
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Manrope", system-ui, -apple-system, sans-serif;
 
@@ -49,7 +51,7 @@
   --header-height: 84px;
   --gutter: 28px;
 
-  /*  Радиусы и тени  */
+  /* Радиусы и тени */
   --radius-lg: 28px;
   --radius-md: 20px;
   --radius-sm: 14px;
@@ -57,7 +59,7 @@
   --shadow: 0 14px 36px rgba(59, 46, 40, 0.06);
   --shadow-modal: 0 24px 60px rgba(35, 25, 20, 0.25);
 
-  /*  Слои  */
+  /* Слои */
   --z-header: 50;
   --z-modal: 100;
 }
