@@ -1,0 +1,145 @@
+.adm-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 280px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 30px 20px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-line);
+}
+
+.adm-logo {
+  display: block;
+  margin-bottom: 40px;
+  font: 600 1.8rem/1.1 var(--font-heading);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.adm-logo span {
+  display: block;
+  margin-top: 4px;
+  font: 500 0.7rem/1 var(--font-body);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.adm-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 16px;
+  background: transparent;
+  color: var(--color-muted);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: 500 0.95rem/1.2 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.adm-nav__item svg {
+  flex-shrink: 0;
+}
+
+.adm-nav__item:hover {
+  background: var(--color-sand);
+  color: var(--color-text);
+}
+
+.adm-nav__item[aria-current="page"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.adm-side__footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+
+.adm-side__footer a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.adm-side__footer a:hover {
+  color: var(--color-accent);
+}
+
+.adm-side__footer .adm-side__exit,
+.adm-side__footer .adm-side__exit:hover {
+  color: var(--color-error);
+}
+
+/* Планшет и телефон: меню становится верхней полосой */
+@media (max-width: 1024px) {
+  .adm-side {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    width: 100%;
+    height: auto;
+    padding: 14px var(--space-md);
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .adm-logo {
+    margin: 0;
+  }
+
+  /* Ссылки «На сайт» и «Выйти» остаются рядом с логотипом */
+  .adm-side__footer {
+    display: flex;
+    gap: 16px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Разделы: одна строка, которую можно листать вбок */
+  .adm-nav {
+    flex: 1 0 100%;
+    flex-direction: row;
+    order: 3;
+    margin-inline: calc(var(--space-md) * -1);
+    padding: 0 var(--space-md) var(--space-2xs);
+    overflow-x: auto;
+  }
+
+  .adm-nav__item {
+    flex-shrink: 0;
+    width: auto;
+    padding: 10px 16px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .adm-side__footer a {
+    font-size: 0.82rem;
+  }
+}

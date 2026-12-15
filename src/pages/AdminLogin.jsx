@@ -1,23 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SiteLink from '../components/SiteLink/SiteLink.jsx';
+import { useNoIndex } from '../utils/useNoIndex.js';
 import './AdminLogin.css';
-
-// страница входа для персонала не должна попадать в поисковую выдачу
-function useNoIndex() {
-  useEffect(() => {
-    const meta = document.createElement('meta');
-    meta.name = 'robots';
-    meta.content = 'noindex';
-    document.head.appendChild(meta);
-
-    return () => meta.remove();
-  }, []);
-}
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
 
   useNoIndex();
 
@@ -27,7 +17,8 @@ export default function AdminLogin() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    // авторизации пока нет: когда появится бэкенд, отправка данных будет здесь
+    // демо: пароль пока не проверяется, вход просто открывает админ-панель, когда появится бэкенд, здесь будет запрос на авторизацию.
+    navigate('/admin/panel');
   };
 
   return (
@@ -74,7 +65,7 @@ export default function AdminLogin() {
 
         <p className="admin-login__note">
           Доступ только для персонала. Если вы клиент, вернитесь на{' '}
-          {/* Страница входа клиента ещё не готова — ссылка включится через ready: true */}
+          {/* страница входа клиента ещё не готова — ссылка включится через ready: true */}
           <SiteLink to="/cabinet" ready={false} className="admin-login__link">
             страницу входа
           </SiteLink>

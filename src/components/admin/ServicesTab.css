@@ -1,0 +1,149 @@
+.adm-pill--add {
+  margin-left: auto;
+  border-style: dashed;
+  color: var(--color-accent);
+}
+
+.adm-category-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.adm-category-form label {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.adm-category-form input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.adm-services-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+.adm-services-bar h2 {
+  margin: 0;
+  font: 600 1.8rem/1.2 var(--font-heading);
+  letter-spacing: 0;
+  color: var(--color-accent);
+}
+
+.adm-services {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.adm-service {
+  padding: 25px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.adm-service--editing {
+  border-color: var(--color-gold);
+}
+
+.adm-service__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.adm-service__head h3 {
+  margin: 8px 0 6px;
+  font: 600 1.4rem/1.25 var(--font-heading);
+  letter-spacing: 0;
+}
+
+.adm-service__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.adm-service__meta strong {
+  color: var(--color-text);
+}
+
+.adm-service__text {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.adm-service__tags {
+  margin: var(--space-xs) 0 0;
+  font-size: 0.85rem;
+  color: var(--color-gold);
+}
+
+/* ===== Форма редактирования ===== */
+.adm-field__title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.adm-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.adm-photo {
+  width: 80px;
+  height: 80px;
+  padding: 4px;
+  background: var(--color-bg);
+  color: var(--color-muted);
+  border: 2px dashed var(--color-line);
+  border-radius: var(--radius-sm);
+  font: 500 0.8rem/1.3 var(--font-body);
+  cursor: not-allowed;
+}
+
+.adm-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .adm-service {
+    padding: 18px 16px;
+  }
+
+  .adm-service__head {
+    flex-direction: column;
+  }
+
+  .adm-pill--add {
+    margin-left: 0;
+  }
+
+  .adm-services-bar .btn,
+  .adm-form-actions .btn {
+    width: 100%;
+  }
+}

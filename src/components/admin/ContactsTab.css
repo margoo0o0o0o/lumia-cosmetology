@@ -1,0 +1,171 @@
+.adm-gold {
+  color: var(--color-gold);
+}
+
+/* ===== Рабочие дни ===== */
+.adm-days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.adm-day:last-child {
+  border-bottom: 0;
+}
+
+.adm-day.is-selected {
+  background: var(--color-sand);
+}
+
+.adm-day__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 4px;
+  background: none;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.adm-day__name {
+  width: 130px;
+  font-weight: 600;
+}
+
+.adm-day__time {
+  color: var(--color-muted);
+}
+
+/* Выходной день: приглушён и зачёркнут, но читается (контраст сохранён) */
+.adm-day.is-off .adm-day__name,
+.adm-day.is-off .adm-day__time {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.adm-restore {
+  min-height: 40px;
+  padding: 0 16px;
+  background: none;
+  color: var(--color-accent);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+  font: 600 0.82rem/1 var(--font-body);
+  cursor: pointer;
+}
+
+.adm-restore:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.adm-day__edit {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 8px 4px 12px;
+}
+
+.adm-day__edit label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.adm-day__edit input {
+  width: 140px;
+  padding: 8px 12px;
+}
+
+/* ===== Слоты ===== */
+.adm-slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.adm-slot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.adm-slot input {
+  width: 96px;
+  padding: 6px 4px;
+  background: transparent;
+  border: 0;
+  color: var(--color-text);
+  font: 600 0.95rem var(--font-body);
+  text-align: center;
+}
+
+.adm-slot input:focus-visible {
+  outline-offset: 0;
+}
+
+.adm-slot button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  color: var(--color-error);
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.adm-slot button:hover {
+  background: var(--color-rose);
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 640px) {
+  .adm-day__main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 4px;
+  }
+
+  .adm-day__name {
+    width: auto;
+  }
+
+  .adm-day__edit input {
+    width: 120px;
+  }
+}
