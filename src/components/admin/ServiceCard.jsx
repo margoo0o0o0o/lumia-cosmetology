@@ -1,25 +1,67 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import AdminField from './AdminField.jsx';
 import AdminIcon from './AdminIcons.jsx';
 import ConfirmDelete from './ConfirmDelete.jsx';
+import { uploadPhoto } from '../../utils/api.js';
+import { compactSlots, toSlots, validatePhotoFile, withSlot } from '../../utils/photoSlots.js';
 
-// Форма редактирования услуги. Правки живут в черновике и попадают в список только после «Сохранить»
-function ServiceForm({ service, categories, onSave, onCancel }) {
+// форма редактирования услуги. Правки живут в черновике и попадают в список только после «Сохранить»
+function ServiceForm({ service, categories, saving, onSave, onCancel }) {
   const [draft, setDraft] = useState(service);
   const [error, setError] = useState('');
+  // три ячейки для фото: путь к загруженному файлу или null, если ячейка пустая
+  const [slots, setSlots] = useState(() => toSlots(service.photos));
+  const [uploadingIndex, setUploadingIndex] = useState(null);
+  const [photoError, setPhotoError] = useState('');
+  const fileInput = useRef(null);
+  const targetSlot = useRef(0);
 
   const set = (key) => (value) => {
     setDraft((prev) => ({ ...prev, [key]: value }));
     if (key === 'title') setError('');
   };
 
+  // кнопка «+ Фото N» запоминает ячейку и открывает выбор файла
+  const pickFile = (index) => {
+    targetSlot.current = index;
+    setPhotoError('');
+    fileInput.current?.click();
+  };
+
+  const handleFile = async (event) => {
+    const file = event.target.files?.[0];
+    // сбрасываем выбор, чтобы тот же файл можно было выбрать повторно
+    event.target.value = '';
+    if (!file) return;
+
+    const problem = validatePhotoFile(file);
+    if (problem) {
+      setPhotoError(problem);
+      return;
+    }
+
+    const index = targetSlot.current;
+    setUploadingIndex(index);
+    try {
+      // сервер сохраняет файл и возвращает путь, который попадёт в массив photos услуги
+      const { path } = await uploadPhoto(file);
+      setSlots((prev) => withSlot(prev, index, path));
+    } catch (uploadError) {
+      setPhotoError(uploadError.message);
+    } finally {
+      setUploadingIndex(null);
+    }
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
+    // пока фото грузится, сохранять нельзя: оно не попало бы в услугу
+    if (saving || uploadingIndex !== null) return;
     if (!draft.title.trim()) {
       setError('Введите название услуги');
       return;
     }
-    onSave({ ...draft, title: draft.title.trim() });
+    onSave({ ...draft, title: draft.title.trim(), photos: compactSlots(slots) });
   };
 
   return (
@@ -48,15 +90,50 @@ function ServiceForm({ service, categories, onSave, onCancel }) {
       />
 
       <div className="adm-field">
-        <span className="adm-field__title">Галерея (до 3 фото)</span>
-        <div className="adm-photos">
-          {[1, 2, 3].map((number) => (
-            <button key={number} type="button" className="adm-photo" disabled>
-              + Фото {number}
-            </button>
+        <span className="adm-field__title" id={`photos-${service.id}`}>
+          Галерея (до 3 фото)
+        </span>
+        <ul className="adm-photos" aria-labelledby={`photos-${service.id}`}>
+          {slots.map((photo, index) => (
+            <li key={index} className="adm-photo-slot">
+              {photo ? (
+                <>
+                  <img className="adm-photo-img" src={photo} alt={`Фото ${index + 1} услуги`} width="96" height="96" />
+                  <button
+                    type="button"
+                    className="adm-photo-remove"
+                    aria-label={`Удалить фото ${index + 1}`}
+                    onClick={() => setSlots((prev) => withSlot(prev, index, null))}
+                  >
+                    <AdminIcon name="close" size={14} />
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  className="adm-photo"
+                  disabled={uploadingIndex !== null}
+                  onClick={() => pickFile(index)}
+                >
+                  {uploadingIndex === index ? 'Загрузка…' : `+ Фото ${index + 1}`}
+                </button>
+              )}
+            </li>
           ))}
-        </div>
-        <small className="adm-hint">Загрузка фото заработает после подключения хранилища файлов.</small>
+        </ul>
+        <input
+          ref={fileInput}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          hidden
+          onChange={handleFile}
+        />
+        <small className="adm-hint">JPG, PNG или WebP, до 5 МБ. Фото сохраняется вместе с услугой.</small>
+        {photoError && (
+          <small className="adm-error" role="alert">
+            {photoError}
+          </small>
+        )}
       </div>
 
       <AdminField label="Описание" value={draft.description} onChange={set('description')} rows={3} />
@@ -74,11 +151,11 @@ function ServiceForm({ service, categories, onSave, onCancel }) {
       </div>
 
       <div className="adm-form-actions">
-        <button type="submit" className="btn">
+        <button type="submit" className="btn" disabled={saving || uploadingIndex !== null}>
           <AdminIcon name="check" size={18} />
-          Сохранить
+          {saving ? 'Сохраняем…' : 'Сохранить'}
         </button>
-        <button type="button" className="btn btn--outline" onClick={onCancel}>
+        <button type="button" className="btn btn--outline" disabled={saving} onClick={onCancel}>
           Отмена
         </button>
       </div>
@@ -86,13 +163,23 @@ function ServiceForm({ service, categories, onSave, onCancel }) {
   );
 }
 
-export default function ServiceCard({ service, categories, showCategory, editing, onEdit, onSave, onCancel, onDelete }) {
+export default function ServiceCard({
+  service,
+  categories,
+  showCategory,
+  editing,
+  saving,
+  onEdit,
+  onSave,
+  onCancel,
+  onDelete,
+}) {
   const categoryLabel = categories.find((category) => category.id === service.category)?.label;
 
   if (editing) {
     return (
       <article className="adm-service adm-service--editing" aria-label={`Редактирование: ${service.title || 'новая услуга'}`}>
-        <ServiceForm service={service} categories={categories} onSave={onSave} onCancel={onCancel} />
+        <ServiceForm service={service} categories={categories} saving={saving} onSave={onSave} onCancel={onCancel} />
       </article>
     );
   }
@@ -122,6 +209,16 @@ export default function ServiceCard({ service, categories, showCategory, editing
           <ConfirmDelete label={service.title} onConfirm={onDelete} />
         </div>
       </header>
+
+      {service.photos?.length > 0 && (
+        <ul className="adm-service__thumbs" aria-label="Фото услуги">
+          {service.photos.map((photo, index) => (
+            <li key={photo}>
+              <img src={photo} alt={`Фото ${index + 1}: ${service.title}`} width="56" height="56" loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      )}
 
       <p className="adm-service__text">{service.description}</p>
       {service.hashtags && <p className="adm-service__tags">{service.hashtags}</p>}
