@@ -3,6 +3,7 @@ import Layout from './components/Layout/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Guide from './pages/Guide.jsx';
 import Reviews from './pages/Reviews.jsx';
+import Services from './pages/Services.jsx';
 import Portfolio from './pages/Portfolio.jsx';
 import About from './pages/About.jsx';
 import Contacts from './pages/Contacts.jsx';
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="contacts" element={<Contacts />} />
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="reviews" element={<Reviews />} />
+        <Route path="services" element={<Services />} />
         {/* остальные страницы появятся в следующих задачах */}
         <Route path="*" element={<NotFound />} />
       </Route>

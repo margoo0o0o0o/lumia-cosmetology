@@ -1,0 +1,5 @@
+node_modules
+.env
+# загруженные фото не храним в git, но сама папка нужна
+uploads/*
+!uploads/.gitkeep

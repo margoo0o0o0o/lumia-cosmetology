@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import AdminIcon from './AdminIcons.jsx';
 
-// Кнопка удаления с подтверждением на месте: случайный клик ничего не удаляет
-export default function ConfirmDelete({ label, onConfirm }) {
+// кнопка удаления с подтверждением на месте: случайный клик ничего не удаляет.
+export default function ConfirmDelete({ label, onConfirm, disabledReason }) {
   const [confirming, setConfirming] = useState(false);
   const triggerRef = useRef(null);
   const cancelRef = useRef(null);
   const wasConfirming = useRef(false);
 
-  // Фокус переходит на «Отмена» при открытии и возвращается на корзину при закрытии
+  // фокус переходит на «Отмена» при открытии и возвращается на корзину при закрытии
   useEffect(() => {
     if (confirming) cancelRef.current?.focus();
     else if (wasConfirming.current) triggerRef.current?.focus();
@@ -34,8 +34,9 @@ export default function ConfirmDelete({ label, onConfirm }) {
       type="button"
       ref={triggerRef}
       className="adm-icon-btn adm-icon-btn--danger"
-      aria-label={`Удалить: ${label}`}
-      title="Удалить"
+      aria-label={disabledReason ? `Удалить: ${label}. ${disabledReason}` : `Удалить: ${label}`}
+      title={disabledReason || 'Удалить'}
+      disabled={Boolean(disabledReason)}
       onClick={() => setConfirming(true)}
     >
       <AdminIcon name="trash" size={18} />

@@ -22,9 +22,14 @@ export default [
     rules: {
       ...js.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      // Компоненты, используемые только в JSX, не считаются неиспользуемыми
+      // компоненты, используемые только в JSX, не считаются неиспользуемыми
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
+  },
+  {
+    // серверная часть работает в Node.js, а не в браузере
+    files: ['server/**/*.js'],
+    languageOptions: { globals: globals.node },
   },
 ];

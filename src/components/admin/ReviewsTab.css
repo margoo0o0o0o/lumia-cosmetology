@@ -1,113 +1,218 @@
-.adm-reviews {
-  table-layout: fixed;
+.adm-pill--add {
+  margin-left: auto;
+  border-style: dashed;
+  color: var(--color-accent);
 }
 
-/* Ширина колонок на десктопе */
-.adm-reviews th:nth-child(1) { width: 14%; }
-.adm-reviews th:nth-child(2) { width: 16%; }
-.adm-reviews th:nth-child(3) { width: 17%; }
-.adm-reviews th:nth-child(4) { width: 29%; }
-.adm-reviews th:nth-child(5) { width: 11%; }
-.adm-reviews th:nth-child(6) { width: 13%; }
+.adm-category-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
 
-.adm-reviews__sub {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.8rem;
+.adm-category-form label {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--color-muted);
 }
 
-.adm-reviews__sub [aria-hidden="true"] {
-  color: var(--color-gold);
-  letter-spacing: 1px;
+.adm-category-form input {
+  flex: 1;
+  min-width: 200px;
 }
 
-.adm-reviews__text {
-  min-height: 110px;
-  font-size: 0.88rem;
-}
-
-.adm-reviews__actions {
+.adm-services-bar {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 var(--space-md);
 }
 
-.adm-reviews .btn {
-  white-space: normal;
-  line-height: 1.2;
-  text-align: center;
+.adm-services-bar h2 {
+  margin: 0;
+  font: 600 1.8rem/1.2 var(--font-heading);
+  letter-spacing: 0;
+  color: var(--color-accent);
 }
 
-/* ===== Планшет и телефон: строка таблицы — карточка с подписями ===== */
-@media (max-width: 1024px) {
-  .adm-reviews {
-    table-layout: auto;
-  }
+.adm-services {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
 
-  .adm-reviews thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
+.adm-service {
+  padding: 25px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
 
-  .adm-reviews,
-  .adm-reviews tbody,
-  .adm-reviews tr,
-  .adm-reviews td {
-    display: block;
-    width: 100%;
-  }
+.adm-service--editing {
+  border-color: var(--color-gold);
+}
 
-  .adm-reviews tr {
-    padding: 18px 20px;
-    border-top: 1px solid var(--color-line);
-  }
+.adm-service__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
 
-  .adm-reviews tr:first-child {
-    border-top: 0;
-  }
+.adm-service__head h3 {
+  margin: 8px 0 6px;
+  font: 600 1.4rem/1.25 var(--font-heading);
+  letter-spacing: 0;
+}
 
-  .adm-reviews td {
-    display: grid;
-    grid-template-columns: 130px minmax(0, 1fr);
-    gap: 12px;
-    align-items: start;
-    padding: 8px 0;
-    border: 0;
-  }
+.adm-service__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
 
-  .adm-reviews td::before {
-    content: attr(data-label);
-    padding-top: 12px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
+.adm-service__meta strong {
+  color: var(--color-text);
+}
 
-  .adm-reviews td:first-child::before,
-  .adm-reviews td[data-label="Статус"]::before {
-    padding-top: 0;
-  }
+.adm-service__text {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
 
-  .adm-reviews td[data-label="Действия"]::before {
-    padding-top: 10px;
-  }
+.adm-service__tags {
+  margin: var(--space-xs) 0 0;
+  font-size: 0.85rem;
+  color: var(--color-gold);
+}
+
+.adm-field__title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.adm-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-photo-slot {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.adm-photo {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  background: var(--color-bg);
+  color: var(--color-muted);
+  border: 2px dashed var(--color-line);
+  border-radius: var(--radius-sm);
+  font: 500 0.8rem/1.3 var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.adm-photo:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  color: var(--color-accent);
+}
+
+.adm-photo:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.adm-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-deep);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.adm-photo-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-error);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.adm-photo-remove:hover {
+  background: var(--color-error);
+  color: var(--color-surface);
+}
+
+.adm-service__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-service__thumbs img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  background: var(--color-deep);
+  border-radius: var(--radius-sm);
+}
+
+.adm-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 @media (max-width: 640px) {
-  .adm-reviews td {
-    grid-template-columns: 1fr;
-    gap: 4px;
+  .adm-service {
+    padding: 18px 16px;
   }
 
-  .adm-reviews td::before {
-    padding-top: 0;
+  .adm-service__head {
+    flex-direction: column;
   }
 
-  .adm-reviews__actions .btn {
-    flex: 1 1 auto;
+  .adm-pill--add {
+    margin-left: 0;
+  }
+
+  .adm-services-bar .btn,
+  .adm-form-actions .btn {
+    width: 100%;
   }
 }

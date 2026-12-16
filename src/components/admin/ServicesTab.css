@@ -4,6 +4,24 @@
   color: var(--color-accent);
 }
 
+.adm-pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.adm-pill-group .adm-icon-btn {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border-radius: 50%;
+}
+
+.adm-pill-group .adm-icon-btn:hover:not(:disabled) {
+  background: var(--color-error);
+}
+
 .adm-category-form {
   display: flex;
   flex-wrap: wrap;
@@ -98,7 +116,6 @@
   color: var(--color-gold);
 }
 
-/* ===== Форма редактирования ===== */
 .adm-field__title {
   font-size: 0.85rem;
   font-weight: 600;
@@ -109,18 +126,88 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-photo-slot {
+  position: relative;
+  width: 96px;
+  height: 96px;
 }
 
 .adm-photo {
-  width: 80px;
-  height: 80px;
+  width: 100%;
+  height: 100%;
   padding: 4px;
   background: var(--color-bg);
   color: var(--color-muted);
   border: 2px dashed var(--color-line);
   border-radius: var(--radius-sm);
   font: 500 0.8rem/1.3 var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.adm-photo:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  color: var(--color-accent);
+}
+
+.adm-photo:disabled {
   cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.adm-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-deep);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.adm-photo-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-error);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.adm-photo-remove:hover {
+  background: var(--color-error);
+  color: var(--color-surface);
+}
+
+.adm-service__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-service__thumbs img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  background: var(--color-deep);
+  border-radius: var(--radius-sm);
 }
 
 .adm-form-actions {
