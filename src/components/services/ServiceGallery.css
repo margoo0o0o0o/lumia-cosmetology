@@ -1,0 +1,59 @@
+.card-gallery {
+  position: relative;
+  height: 240px;
+  background: var(--color-deep);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.card-gallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.45s ease, transform 0.6s ease;
+}
+
+.card-gallery img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card-gallery .dots {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.card-gallery .dots button {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: color-mix(in srgb, var(--color-bg) 55%, transparent);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+/* невидимая зона вокруг точки: попасть пальцем легче, чем в 8 пикселей */
+.card-gallery .dots button::after {
+  content: "";
+  position: absolute;
+  inset: -12px -5px;
+}
+
+.card-gallery .dots button.on {
+  width: 22px;
+  background: var(--color-bg);
+  border-radius: var(--radius-pill);
+}

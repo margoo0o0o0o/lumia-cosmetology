@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import AdminSidebar from '../components/admin/AdminSidebar.jsx';
 import AdminToast from '../components/admin/AdminToast.jsx';
 import RecordsTab from '../components/admin/RecordsTab.jsx';
@@ -8,10 +8,9 @@ import AboutTab from '../components/admin/AboutTab.jsx';
 import ContactsTab from '../components/admin/ContactsTab.jsx';
 import { useToast } from '../components/contacts/useToast.js';
 import { useNoIndex } from '../utils/useNoIndex.js';
+import { apiRequest } from '../utils/api.js';
 import {
   ADMIN_TABS,
-  ADMIN_CATEGORIES,
-  ADMIN_SERVICES,
   ADMIN_REVIEWS,
   ADMIN_RECORDS,
   ADMIN_STORIES,
@@ -21,15 +20,12 @@ import {
 } from '../data/adminMock.js';
 import '../components/admin/AdminPanel.css';
 
-/*
-  Админ-панель. Пока без сервера: все данные лежат в состоянии этой страницы,
-  Состояние находится здесь, а не во вкладках, чтобы позже заменить useState
-  на загрузку и сохранение данных через API 
-*/
 export default function AdminPanel() {
   const [tab, setTab] = useState('services');
-  const [categories, setCategories] = useState(ADMIN_CATEGORIES);
-  const [services, setServices] = useState(ADMIN_SERVICES);
+  // разделы и услуги приходят с сервера: пока идёт загрузка, массивы пустые
+  const [categories, setCategories] = useState([]);
+  const [services, setServices] = useState([]);
+  const [servicesStatus, setServicesStatus] = useState('loading'); // loading | ready | error
   const [reviews, setReviews] = useState(ADMIN_REVIEWS);
   const [records, setRecords] = useState(ADMIN_RECORDS);
   const [stories, setStories] = useState(ADMIN_STORIES);
@@ -43,11 +39,34 @@ export default function AdminPanel() {
 
   useNoIndex();
 
+  const loadServices = useCallback(async (signal) => {
+    setServicesStatus('loading');
+    try {
+      const [loadedCategories, loadedServices] = await Promise.all([
+        apiRequest('/api/categories', { signal }),
+        apiRequest('/api/services', { signal }),
+      ]);
+      setCategories(loadedCategories);
+      setServices(loadedServices);
+      setServicesStatus('ready');
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      setServicesStatus('error');
+    }
+  }, []);
+
+  // загрузка при открытии панели; при уходе со страницы запросы отменяются
+  useEffect(() => {
+    const controller = new AbortController();
+    loadServices(controller.signal);
+    return () => controller.abort();
+  }, [loadServices]);
+
   useEffect(() => {
     document.title = 'Админ-панель · Lumia';
   }, []);
 
-  // при переходе между вкладками фокус уходит в начало содержимого, чтобы скринридер прочитал новый раздел
+  // при переходе между вкладками фокус уходит в начало содержимого
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
@@ -62,7 +81,8 @@ export default function AdminPanel() {
 
       <main className="adm-main" ref={mainRef} tabIndex={-1} aria-labelledby="adm-title">
         <p className="adm-demo">
-          Демо-режим: данные тестовые и хранятся только в браузере. После перезагрузки страницы правки сбрасываются.
+          Услуги и разделы хранятся в базе данных. Остальные вкладки пока работают на тестовых данных: их правки
+          сбрасываются после перезагрузки страницы.
         </p>
 
         {tab === 'records' && (
@@ -74,6 +94,8 @@ export default function AdminPanel() {
             setServices={setServices}
             categories={categories}
             setCategories={setCategories}
+            status={servicesStatus}
+            onReload={() => loadServices()}
             onToast={toast.show}
           />
         )}
