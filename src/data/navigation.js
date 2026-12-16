@@ -1,7 +1,7 @@
 // ready: false — страница ещё не создана, ссылка остаётся без действия
 export const NAV_ITEMS = [
   { label: 'Главная', to: '/', ready: true, end: true },
-  { label: 'Услуги', to: '/services', ready: false },
+  { label: 'Услуги', to: '/services', ready: true },
   { label: 'До и после', to: '/portfolio', ready: true },
   { label: 'Отзывы', to: '/reviews', ready: true },
   { label: 'Полезное', to: '/blog', ready: true },
@@ -22,7 +22,7 @@ export const FOOTER_COLUMNS = [
     title: 'Навигация',
     links: [
       { label: 'Главная', to: '/', ready: true, end: true },
-      { label: 'Услуги и цены', to: '/services', ready: false },
+      { label: 'Услуги и цены', to: '/services', ready: true },
       { label: 'Обо мне', to: '/about', ready: true },
       { label: 'До и после', to: '/portfolio', ready: true },
     ],
