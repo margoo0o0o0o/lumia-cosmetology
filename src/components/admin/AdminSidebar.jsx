@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import AdminIcon from './AdminIcons.jsx';
 import './AdminSidebar.css';
 
-export default function AdminSidebar({ tabs, active, onChange }) {
+export default function AdminSidebar({ tabs, active, onChange, onLogout }) {
   return (
     <aside className="adm-side">
       <Link className="adm-logo" to="/">
@@ -29,10 +29,10 @@ export default function AdminSidebar({ tabs, active, onChange }) {
           <AdminIcon name="home" size={16} />
           На сайт
         </Link>
-        <Link to="/admin" className="adm-side__exit">
+        <button type="button" className="adm-side__exit" onClick={onLogout}>
           <AdminIcon name="logout" size={16} />
           Выйти
-        </Link>
+        </button>
       </div>
     </aside>
   );

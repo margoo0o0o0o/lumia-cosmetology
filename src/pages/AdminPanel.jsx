@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import AdminSidebar from '../components/admin/AdminSidebar.jsx';
 import AdminToast from '../components/admin/AdminToast.jsx';
 import RecordsTab from '../components/admin/RecordsTab.jsx';
@@ -7,12 +8,12 @@ import ReviewsTab from '../components/admin/ReviewsTab.jsx';
 import AboutTab from '../components/admin/AboutTab.jsx';
 import ContactsTab from '../components/admin/ContactsTab.jsx';
 import { useToast } from '../components/contacts/useToast.js';
+import { useAuth } from '../auth/useAuth.js';
+import { useApiList } from '../utils/useApiList.js';
 import { useNoIndex } from '../utils/useNoIndex.js';
 import { apiRequest } from '../utils/api.js';
 import {
   ADMIN_TABS,
-  ADMIN_REVIEWS,
-  ADMIN_RECORDS,
   ADMIN_STORIES,
   ADMIN_CONTACTS,
   ADMIN_SCHEDULE,
@@ -22,18 +23,21 @@ import '../components/admin/AdminPanel.css';
 
 export default function AdminPanel() {
   const [tab, setTab] = useState('services');
-  // разделы и услуги приходят с сервера: пока идёт загрузка, массивы пустые
+  // Разделы и услуги приходят с сервера: пока идёт загрузка, массивы пустые
   const [categories, setCategories] = useState([]);
   const [services, setServices] = useState([]);
   const [servicesStatus, setServicesStatus] = useState('loading'); // loading | ready | error
-  const [reviews, setReviews] = useState(ADMIN_REVIEWS);
-  const [records, setRecords] = useState(ADMIN_RECORDS);
+  // отзывы и записи тоже приходят с сервера (маршруты /api/admin/..., доступные только администратору)
+  const reviewsList = useApiList('/api/admin/reviews');
+  const recordsList = useApiList('/api/admin/bookings');
   const [stories, setStories] = useState(ADMIN_STORIES);
   const [contacts, setContacts] = useState(ADMIN_CONTACTS);
   const [schedule, setSchedule] = useState(ADMIN_SCHEDULE);
   const [maps, setMaps] = useState(ADMIN_MAPS);
 
   const toast = useToast();
+  const navigate = useNavigate();
+  const { logout } = useAuth();
   const mainRef = useRef(null);
   const firstRender = useRef(true);
 
@@ -66,6 +70,15 @@ export default function AdminPanel() {
     document.title = 'Админ-панель · Lumia';
   }, []);
 
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/admin', { replace: true });
+    } catch (error) {
+      toast.show(error.message);
+    }
+  };
+
   // при переходе между вкладками фокус уходит в начало содержимого
   useEffect(() => {
     if (firstRender.current) {
@@ -77,16 +90,22 @@ export default function AdminPanel() {
 
   return (
     <div className="adm">
-      <AdminSidebar tabs={ADMIN_TABS} active={tab} onChange={setTab} />
+      <AdminSidebar tabs={ADMIN_TABS} active={tab} onChange={setTab} onLogout={handleLogout} />
 
       <main className="adm-main" ref={mainRef} tabIndex={-1} aria-labelledby="adm-title">
         <p className="adm-demo">
-          Услуги и разделы хранятся в базе данных. Остальные вкладки пока работают на тестовых данных: их правки
-          сбрасываются после перезагрузки страницы.
+          Услуги, отзывы и записи хранятся в базе данных. Вкладки «Обо мне» и «Контакты» пока работают на тестовых
+          данных: их правки сбрасываются после перезагрузки страницы.
         </p>
 
         {tab === 'records' && (
-          <RecordsTab records={records} setRecords={setRecords} services={services} onToast={toast.show} />
+          <RecordsTab
+            records={recordsList.items}
+            setRecords={recordsList.setItems}
+            status={recordsList.status}
+            onReload={recordsList.reload}
+            onToast={toast.show}
+          />
         )}
         {tab === 'services' && (
           <ServicesTab
@@ -100,7 +119,14 @@ export default function AdminPanel() {
           />
         )}
         {tab === 'reviews' && (
-          <ReviewsTab reviews={reviews} setReviews={setReviews} services={services} onToast={toast.show} />
+          <ReviewsTab
+            reviews={reviewsList.items}
+            setReviews={reviewsList.setItems}
+            services={services}
+            status={reviewsList.status}
+            onReload={reviewsList.reload}
+            onToast={toast.show}
+          />
         )}
         {tab === 'about' && <AboutTab stories={stories} setStories={setStories} onToast={toast.show} />}
         {tab === 'contacts' && (

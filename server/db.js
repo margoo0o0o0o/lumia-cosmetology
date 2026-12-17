@@ -8,10 +8,8 @@ if (!process.env.DATABASE_URL) {
   process.exit(1);
 }
 
-// один пул соединений на весь сервер: pg сам берёт и возвращает соединения
 export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
-// ошибка на «простаивающем» соединении 
 pool.on('error', (error) => {
   console.error('Ошибка соединения с базой данных:', error.message);
 });

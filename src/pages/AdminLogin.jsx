@@ -1,13 +1,22 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import SiteLink from '../components/SiteLink/SiteLink.jsx';
+import { useAuth } from '../auth/useAuth.js';
 import { useNoIndex } from '../utils/useNoIndex.js';
 import './AdminLogin.css';
+
+const NO_ACCESS = 'У этой учётной записи нет доступа к админ-панели.';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const { client, status, login, logout } = useAuth();
+
+  // если сюда отправили из панели, потому что у вошедшего клиента нет прав администратора
+  const [error, setError] = useState(location.state?.denied ? NO_ACCESS : '');
 
   useNoIndex();
 
@@ -15,11 +24,30 @@ export default function AdminLogin() {
     document.title = 'Вход для персонала · Lumia';
   }, []);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // демо: пароль пока не проверяется, вход просто открывает админ-панель, когда появится бэкенд, здесь будет запрос на авторизацию.
-    navigate('/admin/panel');
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError('');
+    try {
+      const signedIn = await login(email.trim(), password);
+      if (!signedIn.isAdmin) {
+        // обычному клиенту в админ-панели делать нечего: выходим и сообщаем об этом
+        await logout().catch(() => {});
+        setError(NO_ACCESS);
+        return;
+      }
+      navigate('/admin/panel', { replace: true });
+    } catch (loginError) {
+      setError(loginError.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  // Ааминистратор уже вошёл: сразу ведём в панель
+  if (status === 'ready' && client?.isAdmin) return <Navigate to="/admin/panel" replace />;
 
   return (
     <main className="admin-login">
@@ -58,15 +86,20 @@ export default function AdminLogin() {
             />
           </div>
 
-          <button type="submit" className="admin-login__submit">
-            Войти в панель
+          {error && (
+            <p className="admin-login__error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button type="submit" className="admin-login__submit" disabled={submitting}>
+            {submitting ? 'Входим…' : 'Войти в панель'}
           </button>
         </form>
 
         <p className="admin-login__note">
           Доступ только для персонала. Если вы клиент, вернитесь на{' '}
-          {/* страница входа клиента ещё не готова — ссылка включится через ready: true */}
-          <SiteLink to="/cabinet" ready={false} className="admin-login__link">
+          <SiteLink to="/cabinet/login" ready className="admin-login__link">
             страницу входа
           </SiteLink>
           .
