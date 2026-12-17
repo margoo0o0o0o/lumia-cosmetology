@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import ContactIcon from './ContactIcons.jsx';
 import { EMAIL } from '../../data/contacts.js';
 
-// 'кран после отправки: либо «заявка отправлена», либо «заявка готова, отправьте её сами»
+// экран после отправки: либо «заявка отправлена», либо «заявка готова, отправьте её сами»
 export default function BookingDone({ result, onCopy, onReset }) {
   const titleRef = useRef(null);
   const { data, text, sent } = result;
 
-  // gереносим фокус на заголовок, чтобы скринридер сразу прочитал результат
+  // переносим фокус на заголовок, чтобы скринридер сразу прочитал результат
   useEffect(() => {
     titleRef.current?.focus();
   }, []);
@@ -55,6 +56,11 @@ export default function BookingDone({ result, onCopy, onReset }) {
               Скопировать текст
             </button>
           </>
+        )}
+        {sent && (
+          <Link className="btn btn--outline" to="/cabinet">
+            Мои записи
+          </Link>
         )}
         <button type="button" className="btn btn--outline" onClick={onReset}>
           Новая заявка

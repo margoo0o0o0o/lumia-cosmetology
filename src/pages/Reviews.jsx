@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import ReviewFilters from '../components/reviews/ReviewFilters.jsx';
 import ReviewCard from '../components/reviews/ReviewCard.jsx';
-import ReviewForm from '../components/reviews/ReviewForm.jsx'; // Добавлен импорт формы
+import ReviewForm from '../components/reviews/ReviewForm.jsx';
 import CtaBanner from '../components/home/CtaBanner.jsx';
 import { REVIEWS, REVIEWS_INTRO, REVIEWS_CTA, REVIEW_FILTERS, SERVICES } from '../data/reviews.js';
+import { apiRequest } from '../utils/api.js';
+import { formatDateRu } from '../utils/format.js';
 import '../components/reviews/Reviews.css';
 
 function pluralReviews(count) {
@@ -17,16 +19,32 @@ function pluralReviews(count) {
 
 export default function Reviews() {
   const [filter, setFilter] = useState('all');
+  // пока отзывы не пришли с сервера (или он недоступен), показываем отзывы из data/reviews.js
+  const [reviews, setReviews] = useState(REVIEWS);
 
   useEffect(() => {
     document.title = 'Отзывы · Lumia';
   }, []);
 
-  const visible = filter === 'all' 
-    ? REVIEWS 
-    : REVIEWS.filter((review) => {
-        const service = SERVICES.find(s => s.id === review.serviceId);
-        return service && service.category === filter;
+  // опубликованные в админке отзывы берём из базы
+  useEffect(() => {
+    const controller = new AbortController();
+    apiRequest('/api/reviews', { signal: controller.signal })
+      .then((list) => {
+        if (Array.isArray(list)) {
+          setReviews(list.map((review) => ({ ...review, dateLabel: formatDateRu(review.date) })));
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  const visible = filter === 'all'
+    ? reviews
+    : reviews.filter((review) => {
+        // раздел берём из старого списка услуг, а для новых услуг из базы
+        const category = SERVICES.find((s) => s.id === review.serviceId)?.category ?? review.serviceCategory;
+        return category === filter;
       });
 
   const activeLabel = REVIEW_FILTERS.find((item) => item.id === filter).label;
@@ -53,7 +71,6 @@ export default function Reviews() {
         ))}
       </ul>
 
-      {/* Форма для отзывов (пока неактивна) */}
       <ReviewForm />
 
       <CtaBanner title={REVIEWS_CTA.title} text={REVIEWS_CTA.text} button={REVIEWS_CTA.button} />

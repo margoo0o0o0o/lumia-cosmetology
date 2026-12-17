@@ -33,7 +33,7 @@ export default function ReviewCard({ review, index }) {
 
       <footer className="review-card__footer">
         <time dateTime={review.date}>{review.dateLabel}</time>
-        <span className="review-card__service">{service ? service.label : 'Услуга'}</span>
+        <span className="review-card__service">{service?.label ?? review.serviceTitle ?? 'Услуга'}</span>
       </footer>
     </article>
   );

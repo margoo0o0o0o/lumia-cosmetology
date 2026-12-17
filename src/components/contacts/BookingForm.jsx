@@ -1,8 +1,13 @@
 import { Fragment, useState } from 'react';
-import { FORM_TEXT, SERVICE_OPTIONS, TIME_SLOTS } from '../../data/contacts.js';
-import { defaultBookingDate, isSlotAvailable, validateBooking } from '../../utils/booking.js';
+import { Link } from 'react-router-dom';
+import BookingDone from './BookingDone.jsx';
+import { useAuth } from '../../auth/useAuth.js';
+import { FORM_TEXT, SERVICE_UNSURE, TIME_SLOTS } from '../../data/contacts.js';
+import { apiRequest } from '../../utils/api.js';
+import { defaultBookingDate, formatRequestDate, isSlotAvailable, validateBooking } from '../../utils/booking.js';
 import { getMinskNow } from '../../utils/time.js';
 import { formatPhone } from '../../utils/phone.js';
+import { useServiceOptions } from '../../utils/useServiceOptions.js';
 import './BookingForm.css';
 
 function FieldError({ id, message }) {
@@ -13,12 +18,17 @@ function FieldError({ id, message }) {
   ) : null;
 }
 
-// форма пока заглушка: поля и проверка работают, а кнопка отправки неактивна
+const noop = () => {};
+
 export default function BookingForm() {
+  const { client, status: authStatus } = useAuth();
+  const serviceOptions = useServiceOptions();
+
+  // name и phone равны null, пока человек их не менял: тогда подставляются данные из его кабинета
   const [values, setValues] = useState(() => ({
-    name: '',
-    phone: '',
-    service: SERVICE_OPTIONS[0],
+    name: null,
+    phone: null,
+    service: '',
     date: defaultBookingDate(getMinskNow().iso),
     slot: TIME_SLOTS[0],
     comment: '',
@@ -26,16 +36,27 @@ export default function BookingForm() {
   }));
   // поля, с которыми человек уже поработал: ошибки показываем только у них
   const [touched, setTouched] = useState({});
+  const [serverError, setServerError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [result, setResult] = useState(null);
 
   const todayIso = getMinskNow().iso;
 
+  const services = [...serviceOptions.map((option) => option.label), SERVICE_UNSURE];
+  const service = services.includes(values.service) ? values.service : services[0];
+  const name = values.name ?? client?.name ?? '';
+  const phone = values.phone ?? (client ? formatPhone(client.phone).text : '');
+
   // проверка идёт на лету, поэтому ошибки видны и без нажатия на кнопку
-  const found = validateBooking(values, todayIso);
+  const found = validateBooking({ ...values, name, phone }, todayIso);
   const errors = Object.fromEntries(Object.entries(found).filter(([key]) => touched[key]));
 
   const touch = (key) => setTouched((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
 
-  const setValue = (key, value) => setValues((prev) => ({ ...prev, [key]: value }));
+  const setValue = (key, value) => {
+    setValues((prev) => ({ ...prev, [key]: value }));
+    setServerError('');
+  };
 
   const handleDate = (date) => {
     setValues((prev) => ({
@@ -44,15 +65,16 @@ export default function BookingForm() {
       // если выбранное время в этот день недоступно, возвращаем первое
       slot: isSlotAvailable(prev.slot, date) ? prev.slot : TIME_SLOTS[0],
     }));
+    setServerError('');
     touch('date');
   };
 
   const handlePhone = (event) => setValue('phone', formatPhone(event.target.value).text);
   const handlePhoneFocus = () => {
-    if (!values.phone) setValue('phone', '+375 (');
+    if (!phone) setValue('phone', '+375 (');
   };
   const handlePhoneBlur = () => {
-    if (values.phone.replace(/\D/g, '').length <= 3) setValue('phone', '');
+    if (phone.replace(/\D/g, '').length <= 3) setValue('phone', '');
     touch('phone');
   };
 
@@ -61,7 +83,50 @@ export default function BookingForm() {
     touch('consent');
   };
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!client || submitting) return;
+
+    // если что-то заполнено неверно, показываем ошибки у всех полей сразу
+    if (Object.keys(found).length > 0) {
+      setTouched({ name: true, phone: true, date: true, consent: true });
+      return;
+    }
+
+    setSubmitting(true);
+    setServerError('');
+    try {
+      await apiRequest('/api/bookings', {
+        method: 'POST',
+        body: { name: name.trim(), phone, service, date: values.date, slot: values.slot, comment: values.comment.trim() },
+      });
+      setResult({
+        sent: true,
+        text: '',
+        data: { name: name.trim(), phone, service, date: formatRequestDate(values.date), slot: values.slot },
+      });
+    } catch (error) {
+      setServerError(error.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleReset = () => {
+    setValues((prev) => ({ ...prev, service: '', comment: '', consent: false }));
+    setTouched({});
+    setResult(null);
+  };
+
   const describe = (key) => (errors[key] ? `err-${key}` : undefined);
+
+  if (result) {
+    return (
+      <div className="ct-form">
+        <BookingDone result={result} onCopy={noop} onReset={handleReset} />
+      </div>
+    );
+  }
 
   return (
     <div className="ct-form">
@@ -70,7 +135,7 @@ export default function BookingForm() {
         <p>{FORM_TEXT.lead}</p>
       </div>
 
-      <form onSubmit={(event) => event.preventDefault()} noValidate>
+      <form onSubmit={handleSubmit} noValidate>
         <div className="ct-row">
           <div className="ct-f">
             <label htmlFor="ct-name">Ваше имя</label>
@@ -81,7 +146,7 @@ export default function BookingForm() {
               autoComplete="name"
               placeholder="Например, Анна"
               maxLength={60}
-              value={values.name}
+              value={name}
               onChange={(event) => setValue('name', event.target.value)}
               onBlur={() => touch('name')}
               aria-invalid={errors.name ? 'true' : undefined}
@@ -99,7 +164,7 @@ export default function BookingForm() {
               inputMode="tel"
               autoComplete="tel"
               placeholder="+375 (29) 000-00-00"
-              value={values.phone}
+              value={phone}
               onChange={handlePhone}
               onFocus={handlePhoneFocus}
               onBlur={handlePhoneBlur}
@@ -112,13 +177,8 @@ export default function BookingForm() {
 
         <div className="ct-f">
           <label htmlFor="ct-service">Услуга</label>
-          <select
-            id="ct-service"
-            name="service"
-            value={values.service}
-            onChange={(event) => setValue('service', event.target.value)}
-          >
-            {SERVICE_OPTIONS.map((option) => (
+          <select id="ct-service" name="service" value={service} onChange={(event) => setValue('service', event.target.value)}>
+            {services.map((option) => (
               <option key={option}>{option}</option>
             ))}
           </select>
@@ -191,11 +251,23 @@ export default function BookingForm() {
           <FieldError id="err-consent" message={errors.consent} />
         </div>
 
-        {/* кнопка неактивна: заявки пока никуда не отправляются */}
-        <button type="button" className="btn" disabled>
-          {FORM_TEXT.submit}
+        {!client && authStatus !== 'loading' && (
+          <p className="ct-auth-note">
+            Чтобы отправить заявку, <Link to="/cabinet/login" state={{ from: '/contacts' }}>войдите</Link> или{' '}
+            <Link to="/cabinet/register" state={{ from: '/contacts' }}>зарегистрируйтесь</Link>. Свои записи вы увидите в
+            личном кабинете.
+          </p>
+        )}
+
+        {serverError && (
+          <p className="ct-server-error" role="alert">
+            {serverError}
+          </p>
+        )}
+
+        <button type="submit" className="btn" disabled={!client || submitting}>
+          {submitting ? 'Отправляем…' : client ? FORM_TEXT.submit : FORM_TEXT.submitGuest}
         </button>
-        <p className="ct-stub">{FORM_TEXT.stub}</p>
         <p className="ct-note">{FORM_TEXT.note}</p>
       </form>
     </div>
