@@ -73,7 +73,8 @@
   border-top: 1px solid var(--color-line);
 }
 
-.adm-side__footer a {
+.adm-side__footer a,
+.adm-side__footer button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -81,6 +82,16 @@
   font-size: 0.9rem;
   color: var(--color-muted);
   text-decoration: none;
+}
+
+.adm-side__footer button {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .adm-side__footer a:hover {
@@ -92,7 +103,6 @@
   color: var(--color-error);
 }
 
-/* Планшет и телефон: меню становится верхней полосой */
 @media (max-width: 1024px) {
   .adm-side {
     position: static;
@@ -111,7 +121,6 @@
     margin: 0;
   }
 
-  /* Ссылки «На сайт» и «Выйти» остаются рядом с логотипом */
   .adm-side__footer {
     display: flex;
     gap: 16px;
@@ -120,7 +129,10 @@
     border: 0;
   }
 
-  /* Разделы: одна строка, которую можно листать вбок */
+  .adm-side__footer button {
+    width: auto;
+  }
+
   .adm-nav {
     flex: 1 0 100%;
     flex-direction: row;
@@ -139,7 +151,8 @@
 }
 
 @media (max-width: 480px) {
-  .adm-side__footer a {
+  .adm-side__footer a,
+  .adm-side__footer button {
     font-size: 0.82rem;
   }
 }
