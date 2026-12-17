@@ -2,9 +2,16 @@ import 'dotenv/config';
 import { randomUUID } from 'node:crypto';
 import express from 'express';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import multer from 'multer';
 import { pool, query } from './db.js';
+import { assertAuthConfig, requireAdmin } from './auth.js';
+import { wrap } from './http.js';
 import { parseCategory, parseService } from './validation.js';
+import authRouter from './routes/auth.js';
+import reviewsRouter from './routes/reviews.js';
+import bookingsRouter from './routes/bookings.js';
+import adminRouter from './routes/admin.js';
 import {
   ALLOWED_TYPES,
   MAX_UPLOAD_BYTES,
@@ -20,11 +27,10 @@ const PORT = Number(process.env.PORT) || 3001;
 
 const app = express();
 
-app.use(cors({ origin: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',') }));
+app.use(cors({ origin: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(','), credentials: true }));
 app.use(express.json({ limit: '100kb' }));
+app.use(cookieParser());
 
-// загруженные фото раздаются как обычные файлы: http://localhost:3001/uploads/имя.jpg.
-// имена уникальные и не меняются
 app.use(
   UPLOADS_URL,
   express.static(UPLOADS_DIR, {
@@ -35,7 +41,6 @@ app.use(
   }),
 );
 
-// поля таблицы services в том виде, в каком их ждёт фронтенд 
 const SERVICE_COLUMNS = `
   id,
   category_id AS category,
@@ -51,14 +56,8 @@ const SERVICE_COLUMNS = `
   photos
 `;
 
-// новые id создаёт сервер: «svc-3f9a1c2e»
 const newId = (prefix) => `${prefix}-${randomUUID().slice(0, 8)}`;
 
-// обёртка, чтобы ошибки из async-обработчиков попадали в общий обработчик ошибок
-const wrap = (handler) => (req, res, next) => Promise.resolve(handler(req, res)).catch(next);
-
-// удаляет файлы фото, которые больше не используются ни одной услугой.
-// сбой при удалении файла не должен ломать ответ клиенту, поэтому ошибки только пишутся в лог.
 async function removeUnusedPhotos(paths) {
   for (const photo of paths) {
     try {
@@ -70,7 +69,6 @@ async function removeUnusedPhotos(paths) {
   }
 }
 
-
 app.get(
   '/api/health',
   wrap(async (req, res) => {
@@ -79,24 +77,21 @@ app.get(
   }),
 );
 
-
-// Файл сначала попадает в память, проверяется и только потом записывается на диск
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: MAX_UPLOAD_BYTES, files: 1 },
-  // неподходящий тип пропускаем без файла, ниже вернётся понятная ошибка 400
   fileFilter: (req, file, callback) => callback(null, ALLOWED_TYPES.has(file.mimetype)),
 });
 
 app.post(
   '/api/upload',
+  requireAdmin,
   upload.single('file'),
   wrap(async (req, res) => {
     if (!req.file) {
       return res.status(400).json({ error: 'Загрузите изображение в формате JPG, PNG или WebP' });
     }
 
-    // содержимое должно быть настоящей картинкой, а не просто файлом с картиночным расширением
     const extension = detectImageExtension(req.file.buffer);
     if (!extension) {
       return res.status(400).json({ error: 'Файл не похож на изображение JPG, PNG или WebP' });
@@ -106,7 +101,6 @@ app.post(
     res.status(201).json({ path: photoPath });
   }),
 );
-
 
 app.get(
   '/api/categories',
@@ -118,6 +112,7 @@ app.get(
 
 app.post(
   '/api/categories',
+  requireAdmin,
   wrap(async (req, res) => {
     const { value, error } = parseCategory(req.body);
     if (error) return res.status(400).json({ error });
@@ -134,6 +129,7 @@ app.post(
 
 app.delete(
   '/api/categories/:id',
+  requireAdmin,
   wrap(async (req, res) => {
     let result;
     try {
@@ -150,7 +146,6 @@ app.delete(
   }),
 );
 
-
 app.get(
   '/api/services',
   wrap(async (req, res) => {
@@ -161,11 +156,11 @@ app.get(
 
 app.post(
   '/api/services',
+  requireAdmin,
   wrap(async (req, res) => {
     const { value, error } = parseService(req.body);
     if (error) return res.status(400).json({ error });
 
-    // новая услуга встаёт в начало списка, как и на фронтенде
     const { rows } = await query(
       `INSERT INTO services
          (id, category_id, position, title, label, price, description, for_whom, includes, how_to_book, hashtags, button_text, photos)
@@ -193,11 +188,11 @@ app.post(
 
 app.put(
   '/api/services/:id',
+  requireAdmin,
   wrap(async (req, res) => {
     const { value, error } = parseService(req.body);
     if (error) return res.status(400).json({ error });
 
-    // старый список фото нужен, чтобы после сохранения удалить файлы, которые убрали из услуги
     const current = await query('SELECT photos FROM services WHERE id = $1', [req.params.id]);
     if (current.rows.length === 0) return res.status(404).json({ error: 'Услуга не найдена' });
 
@@ -241,6 +236,7 @@ app.put(
 
 app.delete(
   '/api/services/:id',
+  requireAdmin,
   wrap(async (req, res) => {
     const result = await query('DELETE FROM services WHERE id = $1 RETURNING photos', [req.params.id]);
     if (result.rowCount === 0) return res.status(404).json({ error: 'Услуга не найдена' });
@@ -250,30 +246,32 @@ app.delete(
   }),
 );
 
+app.use('/api/auth', authRouter);
+app.use('/api/reviews', reviewsRouter);
+app.use('/api/bookings', bookingsRouter);
+app.use('/api/admin', adminRouter);
 
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Маршрут не найден' });
 });
 
-// четыре параметра обязательны: так Express понимает, что это обработчик ошибок
 // eslint-disable-next-line no-unused-vars
 app.use((error, req, res, next) => {
   if (error.type === 'entity.parse.failed') return res.status(400).json({ error: 'Некорректный JSON' });
   if (error.type === 'entity.too.large') return res.status(413).json({ error: 'Слишком большой запрос' });
-  // Ошибки multer: файл больше лимита и прочие проблемы с загрузкой
   if (error.code === 'LIMIT_FILE_SIZE') {
     return res.status(413).json({ error: `Файл больше ${MAX_UPLOAD_BYTES / 1024 / 1024} МБ` });
   }
   if (error.name === 'MulterError') return res.status(400).json({ error: 'Не удалось загрузить файл' });
-  // нарушение внешнего ключа: такого раздела нет в базе
   if (error.code === '23503') return res.status(400).json({ error: 'Такого раздела не существует' });
 
   console.error(error);
   res.status(500).json({ error: 'Ошибка сервера' });
 });
 
-
 async function start() {
+  assertAuthConfig();
+
   try {
     await pool.query('SELECT 1');
   } catch (error) {
