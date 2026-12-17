@@ -7,7 +7,7 @@ export const NAV_ITEMS = [
   { label: 'Полезное', to: '/blog', ready: true },
   { label: 'Обо мне', to: '/about', ready: true },
   { label: 'Контакты', to: '/contacts', ready: true },
-  { label: 'Личный кабинет', to: '/cabinet', ready: false },
+  { label: 'Личный кабинет', to: '/cabinet', ready: true },
 ];
 
 export const CTA = { label: 'Записаться', to: '/contacts', ready: true };
